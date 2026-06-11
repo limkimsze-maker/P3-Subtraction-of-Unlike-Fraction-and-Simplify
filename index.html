@@ -1283,14 +1283,28 @@
     });
   }
 
+  function resetActiveQuestionControls(){
+    const sum = qs('#summary');
+    if(sum){
+      sum.style.display = 'none';
+      sum.innerHTML = '';
+    }
+
+    qs('#check').disabled = false;
+    qs('#next').disabled = false;
+    qs('#back').disabled = false;
+    qs('#skip').disabled = false;
+  }
+
   function setMode(nextMode){
-    if(mode === nextMode) return;
+    if(mode === nextMode && idx < questions.length) return;
     mode = nextMode;
     awaitingSimplify = false;
     questionCompleted = false;
     idx = 0;
     score = 0;
     questions = buildSet(10);
+    resetActiveQuestionControls();
     refreshScore();
     updateModeButtons();
     showQuestion();
@@ -1489,6 +1503,7 @@
   }
 
   function showQuestion(){
+    resetActiveQuestionControls();
     const q = questions[idx];
     qs('#progress').textContent = `Question ${idx+1} of ${questions.length}`;
     qs('#inN').value='';
