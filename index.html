@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./kimsze_sharp16.ico?v=20260111a" sizes="any">
+<link rel="shortcut icon" href="./kimsze_sharp16.ico?v=20260111a">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Subtracting Unlike Fractions — Quiz (10 Questions)</title>
+<style>
+  :root{
+    --ink:#0f172a;
+    --muted:#475569;
+    --line:#dbe5f0;
+    --blue:#9bbce6;
+    --pink:#f7c0d1;
+    --stroke:#111827;
+    --good:#16a34a;
+    --bad:#dc2626;
+    --purple:#7c3aed;
+    --cream:#fffef5;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 8%, rgba(124,58,237,.08), transparent 32%),
+      linear-gradient(180deg,#fff7ed 0%,#fdfaf5 36%,#eef6ff 100%);
+  }
+  header{max-width:960px;margin:12px auto 0;padding:0 18px}
+  h1{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}
+  .note{color:#334155;margin-bottom:10px;max-width:900px}
+  .meta{display:flex;gap:10px;align-items:center;font-weight:900;flex-wrap:wrap}
+  #scoreBox{
+    padding:3px 10px;
+    border-radius:999px;
+    background:#ffffff;
+    border:1px solid var(--line);
+  }
+
+  #scoreNote{
+    padding:3px 10px;
+    border-radius:999px;
+    background:#f8fafc;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:13px;
+    font-weight:900;
+  }
+
+  main{max-width:960px;margin:14px auto 26px;padding:0 18px}
+  .card{
+    background:rgba(255,255,255,.96);
+    border:2px solid var(--line);
+    border-radius:22px;
+    min-height:640px;
+    padding:22px 26px 18px;
+    box-shadow:0 18px 42px rgba(15,23,42,.08);
+    display:flex;
+    flex-direction:column;
+  }
+
+  .stage{
+    align-self:center;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 12px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#ffffff;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:.01em;
+    box-shadow:0 6px 14px rgba(15,23,42,.04);
+  }
+  .stageDot{width:9px;height:9px;border-radius:50%;background:var(--purple)}
+
+
+  .modeBar{
+    align-self:center;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:12px;
+    padding:6px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#f8fafc;
+  }
+
+  .modeBtn{
+    border:1px solid transparent;
+    border-radius:999px;
+    padding:7px 12px;
+    background:transparent;
+    color:var(--muted);
+    box-shadow:none;
+    font-size:13px;
+    font-weight:1000;
+  }
+
+  .modeBtn.active{
+    background:#fff;
+    color:#5b21b6;
+    border-color:#ddd6fe;
+    box-shadow:0 6px 14px rgba(15,23,42,.06);
+  }
+
+  .modeBtn:hover{filter:brightness(.98)}
+
+  .equationDeck{width:100%;max-width:860px;margin:72px auto 0}
+  .equationRow{
+    display:grid;
+    grid-template-columns:180px 42px 180px 42px 150px;
+    column-gap:18px;
+    justify-content:center;
+    align-items:end;
+    min-height:142px;
+  }
+  .equationItem{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    min-height:132px;
+  }
+  .symbol{
+    align-self:end;
+    padding-bottom:24px;
+    font-size:30px;
+    line-height:1;
+    font-weight:1000;
+    color:#06122a;
+  }
+  .equationLine{
+    width:100%;
+    height:0;
+    border-bottom:6px solid var(--purple);
+    border-radius:999px;
+    margin:10px auto 0;
+    box-shadow:0 3px 0 rgba(124,58,237,.10);
+  }
+
+  .fracWrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    height:28px;
+    padding:4px 10px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#fff;
+    color:var(--muted);
+    font-size:12px;
+    font-weight:900;
+    white-space:nowrap;
+    box-shadow:0 5px 12px rgba(15,23,42,.04);
+  }
+  .dot{
+    width:14px;height:14px;border-radius:50%;
+    border:2px solid rgba(15,23,42,.18);flex:0 0 auto;
+  }
+  .blueDot{background:var(--blue)}
+  .pinkDot{background:var(--pink)}
+
+  .fracGroup{display:flex;justify-content:center;align-items:center;min-width:142px;gap:10px}
+  .factorStack{
+    width:52px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:18px;
+    font-size:18px;
+    font-weight:1000;
+    line-height:1;
+    color:var(--bad);
+    visibility:hidden;
+    opacity:0;
+    transform:translateX(-6px);
+  }
+  .factorStack.show{visibility:visible;opacity:1;transform:none}
+  .factorStack.notice{animation:popIn .55s ease, glow .9s ease 1}
+
+  .frac{
+    display:inline-grid;
+    grid-template-rows:auto auto;
+    justify-items:center;
+    min-width:88px;
+    padding:8px 13px;
+    border-radius:14px;
+    background:var(--cream);
+    box-shadow:0 1px 0 rgba(15,23,42,.03);
+    transition:transform .25s ease, box-shadow .25s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .frac.crossout::after{
+    content:"";
+    position:absolute;
+    left:8px;
+    right:8px;
+    top:50%;
+    border-top:5px solid rgba(220,38,38,.88);
+    transform:rotate(-18deg);
+    border-radius:999px;
+    pointer-events:none;
+  }
+  .frac.notice{
+    animation:pulseBox .8s ease 1;
+  }
+  .frac .num{
+    width:100%;
+    border-bottom:3px solid var(--ink);
+    text-align:center;
+    font-size:23px;
+    font-weight:1000;
+    line-height:1.25;
+  }
+  .frac .den{
+    padding-top:4px;
+    font-size:19px;
+    font-weight:1000;
+    line-height:1.25;
+  }
+
+  .answer{
+    display:inline-grid;
+    grid-template-rows:auto auto;
+    justify-items:center;
+    min-width:112px;
+    padding:7px 10px;
+    border-radius:14px;
+    background:#fff;
+    box-shadow:0 14px 22px rgba(15,23,42,.06), inset 0 -2px 0 rgba(0,0,0,.03);
+  }
+  .answer input{
+    width:92px;
+    border:2px solid var(--line);
+    border-radius:11px;
+    padding:7px 8px;
+    text-align:center;
+    font-size:20px;
+    font-weight:1000;
+  }
+  .answer .line{width:100%;border-bottom:3px solid var(--ink);margin:7px 0}
+
+  .middleArea{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:24px}
+  .viz{width:min(100%,440px);min-height:40px}
+  .workbox{
+    width:100%;max-width:440px;margin:0 auto;padding:14px;
+    border:2px solid var(--line);border-radius:18px;
+    background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
+    box-shadow:0 10px 24px rgba(15,23,42,.06);
+  }
+  .workbox.notice{animation:floatIn .45s ease, glow .9s ease 1}
+  .worktitle{margin-bottom:7px;color:var(--ink);text-align:center;font-size:16px;font-weight:1000}
+  .workhint{margin:5px 0 10px;color:var(--muted);text-align:center;font-size:14px;font-weight:900}
+  .minirow{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0}
+  .minifrac{
+    display:inline-grid;grid-template-rows:auto auto;justify-items:center;
+    min-width:48px;padding:4px 7px;border-radius:9px;background:var(--cream);font-weight:1000;
+  }
+  .minifrac .top{width:100%;border-bottom:2px solid var(--ink);text-align:center}
+  .minifrac .bottom{padding-top:1px;font-size:13px}
+  .arrow{color:var(--purple);font-weight:1000}
+  .barlabel{margin-top:6px;color:var(--muted);text-align:center;font-size:13px;font-weight:900}
+  .legendRow{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;margin-top:10px}
+  .legendItem{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:900}
+  .legendSwatch{
+    width:15px;height:15px;border-radius:50%;
+    border:2px solid rgba(15,23,42,.18)
+  }
+
+  .miniFracWithMarks{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+  }
+
+  .divMarks{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:18px;
+    color:var(--bad);
+    font-size:17px;
+    font-weight:1000;
+    line-height:1;
+    text-align:left;
+  }
+
+
+  .simplifyPrompt{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 12px;
+    border-radius:999px;
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    color:#9a3412;
+    font-size:13px;
+    font-weight:1000;
+    margin-top:8px;
+  }
+
+  .resultBadge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:5px 10px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:12px;
+    font-weight:900;
+    margin-top:10px;
+  }
+
+  .swapStage{
+    position:relative;
+    width:272px;
+    height:46px;
+    margin:8px auto 0;
+  }
+  .swapLayer{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hidden{
+    opacity:0;
+    visibility:hidden;
+  }
+  .answerFocus{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:14px;
+    box-shadow:0 8px 18px rgba(124,58,237,.14);
+  }
+  .answerFocus .minifrac{
+    min-width:58px;
+  }
+  .clearResultText{
+    color:#5b21b6;
+    font-size:15px;
+    font-weight:1000;
+  }
+  .divBothBadge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:6px 10px;
+    border-radius:999px;
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    color:#9a3412;
+    font-size:13px;
+    font-weight:1000;
+  }
+  .simplifySequence{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .simplifyEquation{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:nowrap;
+    margin:8px 0 8px;
+  }
+  .simpFracBox{
+    display:inline-grid;
+    grid-template-rows:auto auto;
+    justify-items:center;
+    min-width:66px;
+    padding:7px 11px 6px;
+    border-radius:9px;
+    background:var(--cream);
+    box-shadow:0 8px 18px rgba(124,58,237,.08);
+  }
+  .simpFracTop{
+    width:100%;
+    border-bottom:4px solid var(--ink);
+    text-align:center;
+    font-size:16px;
+    font-weight:1000;
+    line-height:1.05;
+    padding-bottom:6px;
+  }
+  .simpFracBottom{
+    padding-top:5px;
+    font-size:16px;
+    font-weight:1000;
+    line-height:1.05;
+  }
+  .simpDivCol{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    line-height:1;
+    min-width:42px;
+  }
+  .simpDivLine{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    font-weight:1000;
+  }
+  .simpDivSymbol{
+    color:var(--bad);
+    font-size:21px;
+    font-weight:1000;
+  }
+  .simpDivNumber{
+    color:var(--bad);
+    font-size:17px;
+    font-weight:1000;
+  }
+  .simpDivPulse{animation:answerPop .85s ease 2}
+  .simpArrowBig{
+    color:var(--purple);
+    font-size:20px;
+    font-weight:1000;
+    line-height:1;
+    margin:0 1px;
+  }
+  .simpInstruction{
+    margin:8px 0 10px;
+    color:var(--purple);
+    text-align:center;
+    font-size:16px;
+    font-weight:1000;
+  }
+  .simpInstruction .hiRed{color:var(--bad)}
+  .answerFocusPulse{animation:answerPop .85s ease 2}
+  .appearGrow{animation:fadePop .65s ease forwards}
+  .disappearAway{animation:fadeShrink .55s ease forwards}
+  .finalGlow{animation:finalGlow 1s ease 2}
+
+  .status{margin-top:6px;min-height:1.2em;text-align:center;font-weight:1000}
+  .ok{color:var(--good)} .no{color:var(--bad)}
+
+  .controls{
+    display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+    margin-top:auto;padding-top:24px;
+  }
+  button{
+    border:none;border-radius:14px;padding:11px 17px;
+    background:linear-gradient(180deg,#8b5cf6,#6d28d9);
+    color:#fff;font-weight:1000;box-shadow:0 10px 18px rgba(109,40,217,.18);cursor:pointer;
+  }
+  button.secondary{
+    background:#fff;color:#0f172a;border:2px solid var(--line);
+    box-shadow:0 8px 16px rgba(15,23,42,.04);
+  }
+  button:disabled{opacity:.55;cursor:not-allowed}
+
+  .summary{
+    display:none;margin-top:16px;padding:12px;
+    border:2px solid var(--line);border-radius:14px;background:#fffef5;
+  }
+
+
+  .confettiLayer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:9999;
+  }
+
+  .confettiPiece{
+    position:absolute;
+    top:-14px;
+    width:10px;
+    height:14px;
+    border-radius:3px;
+    opacity:.95;
+    animation:confettiFall var(--fallDur, 1100ms) linear forwards;
+    transform:translate3d(0,0,0) rotate(0deg);
+  }
+
+  @keyframes confettiFall{
+    0%{
+      transform:translate3d(0,-20px,0) rotate(0deg);
+      opacity:1;
+    }
+    80%{opacity:1}
+    100%{
+      transform:translate3d(var(--drift, 0px), 105vh, 0) rotate(var(--spin, 360deg));
+      opacity:0;
+    }
+  }
+
+  @keyframes pulseBox{
+    0%{transform:scale(1)}
+    35%{transform:scale(1.08)}
+    100%{transform:scale(1)}
+  }
+  @keyframes popIn{
+    0%{opacity:0;transform:translateX(-8px) scale(.9)}
+    100%{opacity:1;transform:translateX(0) scale(1)}
+  }
+  @keyframes floatIn{
+    0%{opacity:0;transform:translateY(8px)}
+    100%{opacity:1;transform:translateY(0)}
+  }
+  @keyframes glow{
+    0%{box-shadow:0 0 0 rgba(124,58,237,0)}
+    50%{box-shadow:0 0 0 7px rgba(124,58,237,.10)}
+    100%{box-shadow:0 0 0 rgba(124,58,237,0)}
+  }
+  @keyframes answerPop{
+    0%{transform:scale(1)}
+    30%{transform:scale(1.16)}
+    60%{transform:scale(.96)}
+    100%{transform:scale(1)}
+  }
+  @keyframes fadeShrink{
+    0%{opacity:1;transform:scale(1)}
+    100%{opacity:0;transform:scale(.82)}
+  }
+  @keyframes fadePop{
+    0%{opacity:0;transform:scale(.8)}
+    100%{opacity:1;transform:scale(1)}
+  }
+  @keyframes finalGlow{
+    0%{transform:scale(1);filter:brightness(1)}
+    40%{transform:scale(1.14);filter:brightness(1.08)}
+    100%{transform:scale(1);filter:brightness(1)}
+  }
+
+  @media (max-width:760px){
+    h1{font-size:24px}
+    .card{min-height:560px;padding:18px 12px}
+  
+  .modeBar{
+    align-self:center;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:12px;
+    padding:6px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#f8fafc;
+  }
+
+  .modeBtn{
+    border:1px solid transparent;
+    border-radius:999px;
+    padding:7px 12px;
+    background:transparent;
+    color:var(--muted);
+    box-shadow:none;
+    font-size:13px;
+    font-weight:1000;
+  }
+
+  .modeBtn.active{
+    background:#fff;
+    color:#5b21b6;
+    border-color:#ddd6fe;
+    box-shadow:0 6px 14px rgba(15,23,42,.06);
+  }
+
+  .modeBtn:hover{filter:brightness(.98)}
+
+  .equationDeck{margin-top:42px}
+    .equationRow{
+      grid-template-columns:112px 26px 112px 26px 96px;
+      column-gap:5px;min-height:118px;
+    }
+    .equationItem{min-height:110px}
+    .symbol{font-size:26px;padding-bottom:21px}
+    .tag{font-size:10px;padding:3px 7px}
+    .dot{width:12px;height:12px}
+    .fracGroup{min-width:104px;gap:3px}
+    .factorStack{width:32px;font-size:14px;gap:17px}
+    .frac{min-width:70px;padding:6px 8px}
+    .frac .num{font-size:21px}
+    .frac .den{font-size:17px}
+    .answer{min-width:90px;padding:4px 6px}
+    .answer input{width:78px;font-size:18px}
+    .workbox{max-width:330px}
+    .controls{padding-top:18px}
+  }
+
+
+  /* Strong mobile responsiveness for phones, tablets, and small landscape screens */
+  html{
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+  body{
+    min-width:0;
+    overflow-x:hidden;
+  }
+  button,
+  input{
+    touch-action:manipulation;
+  }
+  .minirow svg{
+    max-width:100%;
+    height:auto;
+  }
+
+  @media (max-width:900px){
+    header,
+    main{max-width:100%;padding-left:14px;padding-right:14px;}
+    .card{min-height:calc(100svh - 116px);}
+    .equationDeck{margin-top:56px;}
+  }
+
+  @media (max-width:640px){
+    body{font-size:15px;}
+    header{margin-top:8px;padding-left:10px;padding-right:10px;}
+    h1{font-size:22px;line-height:1.15;margin-bottom:4px;}
+    .note{font-size:13px;line-height:1.35;margin-bottom:8px;}
+    .meta{gap:6px;font-size:13px;align-items:flex-start;}
+    #scoreBox,#scoreNote{padding:2px 8px;font-size:12px;}
+    main{margin:10px auto 18px;padding-left:8px;padding-right:8px;}
+    .card{border-radius:18px;min-height:calc(100svh - 112px);padding:12px 8px 12px;}
+    .stage{font-size:12px;padding:5px 9px;max-width:100%;text-align:center;}
+    .modeBar{width:100%;max-width:360px;border-radius:18px;padding:5px;gap:4px;}
+    .modeBtn{flex:1 1 96px;min-height:38px;padding:6px 7px;font-size:12px;}
+    .equationDeck{margin-top:28px;max-width:100%;}
+    .equationRow{
+      width:100%;
+      grid-template-columns:minmax(70px,1fr) 18px minmax(70px,1fr) 18px minmax(72px,1fr);
+      column-gap:3px;
+      min-height:104px;
+      align-items:end;
+    }
+    .equationItem{min-height:98px;min-width:0;}
+    .symbol{font-size:24px;padding-bottom:20px;}
+    .fracWrap{gap:6px;min-width:0;width:100%;}
+    .tag{height:24px;font-size:9px;padding:2px 5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+    .dot{width:10px;height:10px;border-width:1.5px;}
+    .fracGroup{min-width:0;width:100%;gap:2px;}
+    .factorStack{width:24px;font-size:12px;gap:15px;}
+    .frac{min-width:58px;padding:5px 7px;border-radius:12px;}
+    .frac .num{font-size:19px;border-bottom-width:3px;}
+    .frac .den{font-size:16px;padding-top:3px;}
+    .answer{min-width:68px;padding:4px 4px;border-radius:12px;}
+    .answer input{width:58px;min-height:34px;padding:4px 5px;font-size:16px;border-radius:10px;}
+    .answer .line{margin:5px 0;border-bottom-width:3px;}
+    .equationLine{margin-top:4px;border-bottom-width:5px;}
+    .middleArea{margin-top:16px;}
+    .viz{width:100%;}
+    .workbox{max-width:100%;padding:10px 8px;border-radius:16px;}
+    .worktitle{font-size:15px;margin-bottom:4px;}
+    .workhint{font-size:13px;line-height:1.35;margin:4px 0 8px;}
+    .barlabel{font-size:12px;line-height:1.3;}
+    .legendRow{gap:10px;margin-top:8px;}
+    .legendItem{font-size:12px;}
+    .simplifyPrompt{font-size:12px;padding:6px 9px;}
+    .simplifyEquation{gap:6px;transform:scale(.92);transform-origin:center;}
+    .simpFracBox{min-width:56px;padding:6px 8px 5px;}
+    .simpFracTop{font-size:15px;padding-bottom:5px;border-bottom-width:3px;}
+    .simpFracBottom{font-size:15px;padding-top:4px;}
+    .simpDivCol{min-width:34px;gap:16px;}
+    .simpDivSymbol{font-size:19px;}
+    .simpDivNumber{font-size:16px;}
+    .simpArrowBig{font-size:18px;}
+    .simpInstruction{font-size:14px;line-height:1.3;margin:5px 0 8px;}
+    .swapStage{width:min(272px,100%);}
+    .controls{gap:8px;padding-top:18px;}
+    button{min-height:44px;padding:10px 12px;border-radius:13px;font-size:14px;}
+    footer{font-size:13px!important;padding-left:8px!important;padding-right:8px!important;}
+  }
+
+  @media (max-width:390px){
+    .card{padding-left:6px;padding-right:6px;}
+    .equationRow{
+      grid-template-columns:minmax(60px,1fr) 16px minmax(60px,1fr) 16px minmax(60px,1fr);
+      column-gap:2px;
+    }
+    .symbol{font-size:22px;padding-bottom:18px;}
+    .tag{font-size:8px;padding:2px 4px;}
+    .frac{min-width:52px;padding:4px 6px;}
+    .frac .num{font-size:18px;}
+    .frac .den{font-size:15px;}
+    .answer{min-width:60px;}
+    .answer input{width:52px;font-size:16px;}
+    .modeBtn{font-size:11px;padding-left:5px;padding-right:5px;}
+    .simplifyEquation{transform:scale(.86);margin-left:-14px;margin-right:-14px;}
+    .controls{gap:6px;}
+    button{flex:1 1 44%;padding-left:8px;padding-right:8px;}
+    #skip{flex:0 1 34%;}
+  }
+
+  @media (max-width:340px){
+    .equationDeck{margin-top:20px;}
+    .equationRow{
+      grid-template-columns:minmax(54px,1fr) 14px minmax(54px,1fr) 14px minmax(56px,1fr);
+    }
+    .symbol{font-size:20px;}
+    .tag{font-size:7.5px;}
+    .frac{min-width:48px;}
+    .frac .num{font-size:17px;}
+    .frac .den{font-size:14px;}
+    .answer input{width:48px;}
+    .simplifyEquation{transform:scale(.8);}
+  }
+
+  @media (max-height:520px) and (orientation:landscape){
+    header{display:none;}
+    main{margin:6px auto 8px;}
+    .card{min-height:calc(100svh - 14px);padding-top:8px;padding-bottom:8px;}
+    .equationDeck{margin-top:18px;}
+    .middleArea{margin-top:10px;}
+    .controls{padding-top:10px;}
+    footer{display:none;}
+  }
+
+
+  /* Fit-to-display mode: keep the whole activity on screen with no page scrolling */
+  html,
+  body{
+    width:100%;
+    height:100%;
+    max-height:100%;
+    overflow:hidden;
+  }
+
+  body{
+    min-height:100dvh;
+    overscroll-behavior:none;
+  }
+
+  #appFit{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(124,58,237,.08), transparent 32%),
+      linear-gradient(180deg,#fff7ed 0%,#fdfaf5 36%,#eef6ff 100%);
+  }
+
+  #appFrame{
+    width:min(960px, 100vw);
+    max-width:960px;
+    transform-origin:top center;
+    will-change:transform;
+  }
+
+  @media (max-height:760px){
+    header{margin-top:6px;}
+    h1{font-size:22px;margin-bottom:2px;}
+    .note{display:none;}
+    main{margin-top:8px;margin-bottom:8px;}
+    .card{min-height:auto;padding-top:12px;padding-bottom:10px;}
+    .equationDeck{margin-top:28px;}
+    .middleArea{margin-top:12px;}
+    .controls{padding-top:12px;}
+    footer{margin-bottom:6px!important;font-size:13px!important;}
+  }
+
+  @media (max-height:640px){
+    h1{display:none;}
+    header{margin-top:4px;}
+    main{margin-top:6px;margin-bottom:4px;}
+    .card{padding-top:8px;padding-bottom:8px;}
+    .stage{padding-top:4px;padding-bottom:4px;}
+    .modeBar{margin-top:6px;}
+    .equationDeck{margin-top:16px;}
+    .middleArea{margin-top:8px;}
+    .workbox{padding-top:8px;padding-bottom:8px;}
+    .controls{padding-top:8px;}
+    footer{display:none;}
+  }
+
+  @media (max-height:540px){
+    header{display:none;}
+    main{margin-top:4px;margin-bottom:4px;}
+    .card{border-radius:14px;}
+    .equationDeck{margin-top:10px;}
+    .modeBar{margin-top:5px;}
+    .worktitle{margin-bottom:2px;}
+    .legendRow{margin-top:4px;}
+    .simplifyPrompt{margin-top:2px;}
+  }
+
+</style>
+<script src="https://cdn.counter.dev/script.js" data-id="825e93b6-ce99-40ef-8bcc-125f13297433" data-utcoffset="8"></script>
+</head>
+<body>
+<div id="appFit"><div id="appFrame">
+<div class="confettiLayer" id="confettiLayer" aria-hidden="true"></div>
+<header>
+  <h1>Subtracting Unlike Fractions</h1>
+  <div class="note">Only one denominator needs to be changed. Fractions are proper. Cross out the parts taken away, then simplify.</div>
+  <div class="meta">
+    <div id="progress">Question 1 of 10</div>
+    <div id="scoreBox">Completed: <span id="score">0</span>/10</div>
+    <div id="scoreNote">Point given after simplest form</div>
+  </div>
+</header>
+
+<main>
+  <div class="card" id="card">
+    <div class="stage" id="stage"><span class="stageDot"></span><span id="stageText">Look at the first fraction</span></div>
+
+    <div class="modeBar" aria-label="choose scaffold level">
+      <button type="button" class="modeBtn active" id="modeLearn" data-mode="learn">Learn Mode</button>
+      <button type="button" class="modeBtn" id="modePractice" data-mode="practice">Practice Mode</button>
+      <button type="button" class="modeBtn" id="modeChallenge" data-mode="challenge">Challenge Mode</button>
+    </div>
+
+    <section class="equationDeck" aria-label="fraction equation">
+      <div class="equationRow">
+        <div class="equationItem">
+          <div class="fracWrap">
+            <div class="tag"><span class="dot blueDot"></span>First fraction</div>
+            <div class="fracGroup">
+              <div class="frac" id="fracA" aria-label="">
+                <span class="num" id="aN">1</span>
+                <span class="den" id="aD">2</span>
+              </div>
+              <div class="factorStack" id="factorStack" aria-hidden="true">
+                <span id="aNumMark">× 3</span>
+                <span id="aDenMark">× 3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="symbol" aria-hidden="true">−</div>
+
+        <div class="equationItem">
+          <div class="fracWrap">
+            <div class="tag"><span class="dot pinkDot"></span>Take away</div>
+            <div class="frac" id="fracB" aria-label="">
+              <span class="num" id="bN">1</span>
+              <span class="den" id="bD">6</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="symbol" aria-hidden="true">=</div>
+
+        <div class="equationItem">
+          <div class="answer" aria-label="type your answer as numerator over denominator">
+            <input id="inN" type="number" min="0" step="1" inputmode="numeric" placeholder="nume">
+            <div class="line"></div>
+            <input id="inD" type="number" min="1" step="1" inputmode="numeric" placeholder="deno">
+          </div>
+        </div>
+      </div>
+      <div class="equationLine" aria-hidden="true"></div>
+    </section>
+
+    <div class="middleArea">
+      <div class="viz" id="barAns"></div>
+      <div class="status" id="status">&nbsp;</div>
+    </div>
+
+    <div class="controls">
+      <button id="check">Check Answer</button>
+      <button id="back" class="secondary">Back step</button>
+      <button id="next" class="secondary">Show change</button>
+      <button id="skip" class="secondary">Skip</button>
+    </div>
+
+    <div class="summary" id="summary"></div>
+  </div>
+</main>
+
+<footer style="max-width:900px;margin:0 auto 16px;padding:0 16px;text-align:center;color:#475569;font-weight:600;">
+  Credit to Lim Kim Sze 2025
+</footer>
+</div></div>
+
+<script>
+(function(){
+  "use strict";
+
+  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+  const simplify=(n,d)=>{const g=gcd(n,d);return[n/g,d/g];};
+  const qs=(s, r=document)=>r.querySelector(s);
+
+  function makeBar(den, spans, width=260, height=30){
+    const W=width, H=height, R=7, X0=6, Y0=6, segW=W/den;
+    const svgNS='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(svgNS,'svg');
+    svg.setAttribute('width', W+X0*2);
+    svg.setAttribute('height', H+Y0*2);
+
+    spans.forEach(s=>{
+      if(s.len<=0) return;
+      const rect=document.createElementNS(svgNS,'rect');
+      rect.setAttribute('x', X0 + s.start*segW);
+      rect.setAttribute('y', Y0);
+      rect.setAttribute('width', s.len*segW);
+      rect.setAttribute('height', H);
+      rect.setAttribute('rx', R);
+      rect.setAttribute('ry', R);
+      rect.setAttribute('fill', s.fill);
+      svg.appendChild(rect);
+    });
+
+    for(let i=1;i<den;i++){
+      const x=X0+i*segW;
+      const ln=document.createElementNS(svgNS,'line');
+      ln.setAttribute('x1',x);
+      ln.setAttribute('x2',x);
+      ln.setAttribute('y1',Y0);
+      ln.setAttribute('y2',Y0+H);
+      ln.setAttribute('stroke', getComputedStyle(document.documentElement).getPropertyValue('--stroke') || '#111827');
+      ln.setAttribute('stroke-width','2');
+      svg.appendChild(ln);
+    }
+
+    const frame=document.createElementNS(svgNS,'rect');
+    frame.setAttribute('x',X0);
+    frame.setAttribute('y',Y0);
+    frame.setAttribute('width',W);
+    frame.setAttribute('height',H);
+    frame.setAttribute('rx',R);
+    frame.setAttribute('ry',R);
+    frame.setAttribute('fill','none');
+    frame.setAttribute('stroke', getComputedStyle(document.documentElement).getPropertyValue('--stroke') || '#111827');
+    frame.setAttribute('stroke-width','2');
+    svg.appendChild(frame);
+
+    spans.forEach(s=>{
+      if(!s.crossed || s.len<=0) return;
+      const stroke = getComputedStyle(document.documentElement).getPropertyValue('--bad') || '#dc2626';
+      for(let j=0;j<s.len;j++){
+        const line=document.createElementNS(svgNS,'line');
+        const cellStart = X0 + (s.start + j) * segW;
+        line.setAttribute('x1', cellStart + Math.max(3, segW*.14));
+        line.setAttribute('y1', Y0 + H - 4);
+        line.setAttribute('x2', cellStart + segW - Math.max(3, segW*.14));
+        line.setAttribute('y2', Y0 + 4);
+        line.setAttribute('stroke', stroke);
+        line.setAttribute('stroke-width','4');
+        line.setAttribute('stroke-linecap','round');
+        svg.appendChild(line);
+      }
+    });
+
+    return svg;
+  }
+
+  function smallFrac(n,d){
+    return `<span class="minifrac"><span class="top">${n}</span><span class="bottom">${d}</span></span>`;
+  }
+
+  function smallFracWithDiv(n,d,k){
+    return `<span class="miniFracWithMarks">${smallFrac(n,d)}<span class="divMarks"><span>÷ ${k}</span><span>÷ ${k}</span></span></span>`;
+  }
+
+
+  function drawSimplifyWork(el, q){
+    const g = q.simplifyFactor;
+    const box=document.createElement('div');
+    box.className='workbox';
+    box.innerHTML=`
+      <div class="worktitle">Simplify the answer</div>
+      <div class="simplifyEquation">
+        <span class="simpFracBox" id="unsimplifiedFracBox">
+          <span class="simpFracTop">${q.total}</span>
+          <span class="simpFracBottom">${q.commonD}</span>
+        </span>
+        <span class="simpDivCol" id="simpDivCol">
+          <span class="simpDivLine"><span class="simpDivSymbol">÷</span><span class="simpDivNumber">${g}</span></span>
+          <span class="simpDivLine"><span class="simpDivSymbol">÷</span><span class="simpDivNumber">${g}</span></span>
+        </span>
+        <span class="simpArrowBig hidden" id="simpArrow">→</span>
+        <span class="simpFracBox hidden" id="simplifiedFracBox">
+          <span class="simpFracTop">${q.ansN}</span>
+          <span class="simpFracBottom">${q.ansD}</span>
+        </span>
+      </div>
+      <div class="simpInstruction" id="simplifyExplain">${q.total}/${q.commonD} simplifies to ${q.ansN}/${q.ansD}.</div>
+    `;
+
+    const barWrap=document.createElement('div');
+    barWrap.className='minirow';
+    barWrap.id='simplifyBarWrap';
+    const barHost=document.createElement('div');
+    barHost.id='simplifyBarHost';
+    barHost.appendChild(makeBar(q.commonD, [
+      {start:0,len:q.total,fill:BLUE}
+    ], 260, 30));
+    barWrap.appendChild(barHost);
+    box.appendChild(barWrap);
+
+    const badge = document.createElement('div');
+    badge.className='minirow';
+    badge.innerHTML = `<span class="simplifyPrompt">Type the simplest form: ${q.ansN}/${q.ansD}</span>`;
+    box.appendChild(badge);
+
+    const legend=document.createElement('div');
+    legend.className='legendRow';
+    legend.innerHTML=`
+      <div class="legendItem"><span class="legendSwatch blueDot"></span>Left after subtracting</div>`;
+    box.appendChild(legend);
+
+    el.innerHTML='';
+    el.appendChild(box);
+
+    const divCol = qs('#simpDivCol', box);
+    const arrow = qs('#simpArrow', box);
+    const simplifiedFracBox = qs('#simplifiedFracBox', box);
+    const simplifyBarHost = qs('#simplifyBarHost', box);
+
+    later(()=>{
+      divCol.classList.add('simpDivPulse');
+      playNoticeSound();
+    }, 300);
+
+    later(()=>{
+      arrow.classList.remove('hidden');
+      arrow.classList.add('appearGrow');
+      simplifiedFracBox.classList.remove('hidden');
+      simplifiedFracBox.classList.add('appearGrow','finalGlow');
+      playSimplifySound();
+    }, 900);
+
+    later(()=>{
+      simplifyBarHost.classList.add('disappearAway');
+    }, 1050);
+
+    later(()=>{
+      simplifyBarHost.classList.remove('disappearAway');
+      simplifyBarHost.innerHTML = '';
+      simplifyBarHost.appendChild(makeBar(q.ansD, [
+        {start:0,len:q.ansN,fill:BLUE}
+      ], 260, 30));
+      simplifyBarHost.classList.add('appearGrow','finalGlow');
+    }, 1380);
+
+    return box;
+  }
+
+  function drawLeftWork(el, q){
+    const box=document.createElement('div');
+    box.className='workbox';
+    box.innerHTML=`
+      <div class="worktitle">What is left</div>
+      <div class="workhint">${smallFrac(q.aC,q.commonD)} − ${smallFrac(q.b,q.commonD)} = <span class="answerFocus answerFocusPulse" id="leftAnswerFocus">${smallFrac(q.total,q.commonD)}</span></div>
+      <div class="barlabel clearResultText" id="leftExplain">Watch the crossed-out part disappear so the answer stands out clearly.</div>
+    `;
+
+    const stage=document.createElement('div');
+    stage.className='swapStage';
+
+    const clean=document.createElement('div');
+    clean.className='swapLayer hidden';
+    clean.appendChild(makeBar(q.commonD, [
+      {start:0,len:q.total,fill:BLUE}
+    ], 260, 30));
+
+    const crossed=document.createElement('div');
+    crossed.className='swapLayer';
+    crossed.appendChild(makeBar(q.commonD, [
+      {start:0,len:q.total,fill:BLUE},
+      {start:q.total,len:q.b,fill:PINK,crossed:true}
+    ], 260, 30));
+
+    stage.appendChild(clean);
+    stage.appendChild(crossed);
+    box.appendChild(stage);
+
+    const legend=document.createElement('div');
+    legend.className='legendRow';
+    legend.innerHTML=`
+      <div class="legendItem"><span class="legendSwatch blueDot"></span>Left after subtracting</div>`;
+    box.appendChild(legend);
+
+    el.innerHTML='';
+    el.appendChild(box);
+
+    const answerFocus = qs('#leftAnswerFocus', box);
+    const explain = qs('#leftExplain', box);
+
+    later(()=>{
+      crossed.classList.add('disappearAway');
+      clean.classList.remove('hidden');
+      clean.classList.add('appearGrow');
+      answerFocus.classList.remove('answerFocusPulse');
+      void answerFocus.offsetWidth;
+      answerFocus.classList.add('answerFocusPulse');
+      explain.textContent = `Now we can see clearly that ${q.total}/${q.commonD} is left.`;
+      playRevealSound();
+    }, 700);
+
+    return box;
+  }
+
+  function drawWork(el, title, hint, rows=[], showLegend=false){
+
+    const box=document.createElement('div');
+    box.className='workbox';
+    box.innerHTML=`<div class="worktitle">${title}</div><div class="workhint">${hint}</div>`;
+    rows.forEach(row=>{
+      const holder=document.createElement('div');
+      holder.className='barlabel';
+      holder.textContent=row.label;
+      box.appendChild(holder);
+
+      const mini=document.createElement('div');
+      mini.className='minirow';
+      mini.appendChild(makeBar(row.den, row.spans, 260, 30));
+      box.appendChild(mini);
+    });
+
+    if(showLegend){
+      const legend=document.createElement('div');
+      legend.className='legendRow';
+      legend.innerHTML=`
+        <div class="legendItem"><span class="legendSwatch blueDot"></span>First fraction</div>
+        <div class="legendItem"><span class="legendSwatch pinkDot"></span>Second fraction</div>`;
+      box.appendChild(legend);
+    }
+
+    el.innerHTML='';
+    el.appendChild(box);
+    return box;
+  }
+
+  const BLUE = getComputedStyle(document.documentElement).getPropertyValue('--blue') || '#9bbce6';
+  const PINK = getComputedStyle(document.documentElement).getPropertyValue('--pink') || '#f7c0d1';
+
+  let questions = [];
+  let idx = 0;
+  let score = 0;
+  let stepMode = 0; // 0 first fraction, 1 show change, 2 equivalent fractions, 3 answer, 4 simplified answer
+  let awaitingSimplify = false;
+  let questionCompleted = false;
+  let mode = 'learn';
+  let audioCtx = null;
+  let activeTimers = [];
+
+  function makeOne(){
+    const pairs = [[2,4],[2,6],[2,8],[2,10],[2,12],[3,6],[3,9],[3,12],[4,8],[4,12],[5,10],[6,12]];
+    let tries = 0;
+    while(tries < 500){
+      tries++;
+      const pair = pairs[rnd(0, pairs.length-1)];
+      const smallD = pair[0];
+      const bigD = pair[1];
+      const factor = bigD / smallD;
+
+      const a = rnd(1, smallD-1);
+      const aC = a * factor;
+      const maxTakeAway = Math.min(bigD-1, aC-1);
+      if(maxTakeAway < 1) continue;
+
+      const b = rnd(1, maxTakeAway);
+      const total = aC - b; // numerator after subtraction, before simplifying
+      const g = gcd(total, bigD);
+      if(g <= 1) continue; // keeps the simplify step meaningful
+
+      const [ansN, ansD] = simplify(total, bigD);
+      return {a, dA:smallD, b, dB:bigD, commonD:bigD, factor, aC, total, ansN, ansD, simplifyFactor:g};
+    }
+
+    const smallD = 2, bigD = 6, factor = 3, a = 1, b = 1, aC = 3, total = 2;
+    const [ansN, ansD] = simplify(total, bigD);
+    return {a, dA:smallD, b, dB:bigD, commonD:bigD, factor, aC, total, ansN, ansD, simplifyFactor:gcd(total,bigD)};
+  }
+
+  function buildSet(n=10){
+    const set=[];
+    while(set.length<n){
+      const q = makeOne();
+      const key = `${q.a}|${q.dA}|${q.b}|${q.dB}`;
+      if(!set.some(x=>`${x.a}|${x.dA}|${x.b}|${x.dB}`===key)) set.push(q);
+    }
+    return set;
+  }
+
+
+  function launchConfetti(){
+    const layer = qs('#confettiLayer');
+    if(!layer) return;
+
+    const colours = ['#7c3aed','#f97316','#22c55e','#0ea5e9','#f43f5e','#facc15','#9bbce6','#f7c0d1'];
+    const count = 90;
+    layer.innerHTML = '';
+
+    for(let i=0;i<count;i++){
+      const piece = document.createElement('span');
+      piece.className = 'confettiPiece';
+      piece.style.left = `${Math.random()*100}%`;
+      piece.style.background = colours[Math.floor(Math.random()*colours.length)];
+      piece.style.width = `${6 + Math.random()*8}px`;
+      piece.style.height = `${8 + Math.random()*12}px`;
+      piece.style.setProperty('--drift', `${(Math.random()-.5)*260}px`);
+      piece.style.setProperty('--spin', `${(Math.random()>.5 ? 1 : -1) * (260 + Math.random()*620)}deg`);
+      piece.style.setProperty('--fallDur', `${900 + Math.random()*900}ms`);
+      piece.style.animationDelay = `${Math.random()*220}ms`;
+      layer.appendChild(piece);
+    }
+
+    window.setTimeout(()=>{ layer.innerHTML = ''; }, 2200);
+  }
+
+
+  function playCorrectSound(){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!audioCtx) audioCtx = new AC();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const notes = [
+        {freq:523.25, start:0.00, dur:0.16},
+        {freq:659.25, start:0.12, dur:0.18},
+        {freq:783.99, start:0.25, dur:0.22},
+        {freq:1046.5, start:0.42, dur:0.32}
+      ];
+
+      notes.forEach(note=>{
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(note.freq, now + note.start);
+
+        gain.gain.setValueAtTime(0.0001, now + note.start);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + note.start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + note.start + note.dur);
+
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now + note.start);
+        osc.stop(now + note.start + note.dur + 0.04);
+      });
+    }catch(e){}
+  }
+
+
+
+  function updateScoreNote(){
+    const note = qs('#scoreNote');
+    if(!note) return;
+    if(mode === 'challenge'){
+      note.textContent = 'Simplest form required';
+    } else if(awaitingSimplify){
+      note.textContent = 'No point yet — simplify first';
+    } else {
+      note.textContent = 'Point given after simplest form';
+    }
+  }
+
+  function refreshScore(){
+    qs('#score').textContent = String(score);
+    updateScoreNote();
+  }
+
+  function updateModeButtons(){
+    document.querySelectorAll('.modeBtn').forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+  }
+
+  function setMode(nextMode){
+    if(mode === nextMode) return;
+    mode = nextMode;
+    awaitingSimplify = false;
+    questionCompleted = false;
+    idx = 0;
+    score = 0;
+    questions = buildSet(10);
+    refreshScore();
+    updateModeButtons();
+    showQuestion();
+  }
+
+  function playNoticeSound(){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!audioCtx) audioCtx = new AC();
+      const now = audioCtx.currentTime;
+      const notes = [660, 880];
+      notes.forEach((freq, i)=>{
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, now + i*0.12);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + i*0.12 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i*0.12 + 0.18);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now + i*0.12);
+        osc.stop(now + i*0.12 + 0.2);
+      });
+    }catch(e){}
+  }
+
+  function clearActiveTimers(){
+    activeTimers.forEach(id=>window.clearTimeout(id));
+    activeTimers = [];
+  }
+
+  function later(fn, ms){
+    const id = window.setTimeout(fn, ms);
+    activeTimers.push(id);
+    return id;
+  }
+
+  function playRevealSound(){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!audioCtx) audioCtx = new AC();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const notes = [392, 523.25, 659.25];
+      notes.forEach((freq, i)=>{
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, now + i*0.08);
+        gain.gain.exponentialRampToValueAtTime(0.09, now + i*0.08 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i*0.08 + 0.24);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now + i*0.08);
+        osc.stop(now + i*0.08 + 0.28);
+      });
+    }catch(e){}
+  }
+
+  function playSimplifySound(){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!audioCtx) audioCtx = new AC();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i)=>{
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, now + i*0.1);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + i*0.1 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i*0.1 + 0.22);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now + i*0.1);
+        osc.stop(now + i*0.1 + 0.24);
+      });
+    }catch(e){}
+  }
+
+  function runNoticeAnimation(){
+    const fracA = qs('#fracA');
+    const factorStack = qs('#factorStack');
+    const workbox = qs('.workbox');
+    fracA.classList.remove('notice');
+    factorStack.classList.remove('notice');
+    if(workbox) workbox.classList.remove('notice');
+    void fracA.offsetWidth;
+    fracA.classList.add('notice');
+    factorStack.classList.add('notice');
+    if(workbox) workbox.classList.add('notice');
+  }
+
+  function syncEquation(q){
+    const factorStack = qs('#factorStack');
+    qs('#aNumMark').textContent = `× ${q.factor}`;
+    qs('#aDenMark').textContent = `× ${q.factor}`;
+
+    if(stepMode === 0){
+      factorStack.classList.remove('show');
+      if(mode === 'challenge') qs('#stageText').textContent = 'Challenge: simplest form';
+      else if(mode === 'practice') qs('#stageText').textContent = 'Try first';
+      else qs('#stageText').textContent = 'Look at the first fraction';
+      qs('#aN').textContent = q.a;
+      qs('#aD').textContent = q.dA;
+      qs('#bN').textContent = q.b;
+      qs('#bD').textContent = q.dB;
+    } else if(stepMode === 1){
+      factorStack.classList.add('show');
+      qs('#stageText').textContent = 'Watch it change';
+      qs('#aN').textContent = q.a;
+      qs('#aD').textContent = q.dA;
+      qs('#bN').textContent = q.b;
+      qs('#bD').textContent = q.dB;
+    } else {
+      factorStack.classList.remove('show');
+      if(stepMode === 2) qs('#stageText').textContent = 'Use the same whole';
+      else if(stepMode === 3) qs('#stageText').textContent = 'See what is left';
+      else qs('#stageText').textContent = 'Simplify the answer';
+      qs('#aN').textContent = q.aC;
+      qs('#aD').textContent = q.commonD;
+      qs('#bN').textContent = q.b;
+      qs('#bD').textContent = q.commonD;
+    }
+
+    qs('#fracB').classList.remove('crossout');
+    qs('#fracA').setAttribute('aria-label', `${qs('#aN').textContent} over ${qs('#aD').textContent}`);
+    qs('#fracB').setAttribute('aria-label', `${qs('#bN').textContent} over ${qs('#bD').textContent}`);
+    qs('#back').disabled = stepMode === 0;
+  }
+
+  function updateNextLabel(){
+    if(mode === 'challenge'){
+      qs('#next').textContent = 'No hints';
+      qs('#next').disabled = true;
+      qs('#back').disabled = true;
+      updateScoreNote();
+      return;
+    }
+
+    qs('#next').disabled = false;
+    const labels = mode === 'practice'
+      ? ['Need help?', 'Show same whole', 'Show answer', 'Show simplified answer', 'Back to start']
+      : ['Show change', 'Show same whole', 'Show answer', 'Show simplified answer', 'Back to start'];
+
+    qs('#next').textContent = labels[stepMode];
+    qs('#back').disabled = stepMode === 0;
+    updateScoreNote();
+  }
+
+  function renderSteps(q){
+    clearActiveTimers();
+    const den = q.commonD;
+    syncEquation(q);
+
+    if(mode === 'challenge'){
+      drawWork(qs('#barAns'), 'Challenge Mode', `Give the answer in simplest form.`, [], false);
+      updateNextLabel();
+      return;
+    }
+
+    if(mode === 'practice' && stepMode === 0){
+      drawWork(qs('#barAns'), 'Try first', `Solve ${smallFrac(q.a,q.dA)} − ${smallFrac(q.b,q.dB)}. Press “Need help?” only if you are stuck.`, [], true);
+      updateNextLabel();
+      return;
+    }
+
+    if(stepMode === 0){
+      drawWork(qs('#barAns'), 'First fraction', `${smallFrac(q.a,q.dA)} means ${q.a} out of ${q.dA} equal parts.`, [
+        {label:`This bar shows ${q.a}/${q.dA}`, den:q.dA, spans:[{start:0,len:q.a,fill:BLUE}]}
+      ], true);
+    } else if(stepMode === 1){
+      drawWork(qs('#barAns'), 'Change the first fraction', `${smallFrac(q.a,q.dA)} <span class="arrow">→</span> ${smallFrac(q.aC,den)}`, [
+        {label:`First fraction changed to ${q.aC}/${den}`, den:den, spans:[{start:0,len:q.aC,fill:BLUE}]}
+      ], true);
+      runNoticeAnimation();
+      playNoticeSound();
+    } else if(stepMode === 2){
+      drawWork(qs('#barAns'), 'Cross out the take-away part', `${smallFrac(q.aC,den)} − ${smallFrac(q.b,den)} use the same-size parts.`, [
+        {label:`Start with ${q.aC}/${den}. Cross out ${q.b}/${den}. Left: ${q.total}/${den}`, den:den, spans:[
+          {start:0,len:q.total,fill:BLUE},
+          {start:q.total,len:q.b,fill:PINK,crossed:true}
+        ]}
+      ], true);
+    } else if(stepMode === 3){
+      drawLeftWork(qs('#barAns'), q);
+    } else {
+      drawSimplifyWork(qs('#barAns'), q);
+    }
+
+    updateNextLabel();
+  }
+
+  function showQuestion(){
+    const q = questions[idx];
+    qs('#progress').textContent = `Question ${idx+1} of ${questions.length}`;
+    qs('#inN').value='';
+    qs('#inD').value='';
+    const st=qs('#status');
+    st.textContent=' ';
+    st.className='status';
+    awaitingSimplify = false;
+    questionCompleted = false;
+    stepMode=0;
+    renderSteps(q);
+    updateScoreNote();
+  }
+
+  function simplifyPair(n,d){
+    const g=gcd(n,d);
+    return [n/g, d/g];
+  }
+
+  function finalCorrect(){
+    const st=qs('#status');
+
+    if(questionCompleted) return;
+    questionCompleted = true;
+
+    st.textContent='Correct! Point awarded.';
+    st.className='status ok';
+    playCorrectSound();
+    launchConfetti();
+
+    score++;
+    refreshScore();
+
+    qs('#check').disabled = true;
+    qs('#back').disabled = true;
+    qs('#next').disabled = true;
+    qs('#skip').disabled = true;
+
+    setTimeout(nextQuestion, 1500);
+  }
+
+  function checkAnswer(){
+    const q = questions[idx];
+    const st=qs('#status');
+    const n = Number(qs('#inN').value);
+    const d = Number(qs('#inD').value);
+
+    if(!Number.isInteger(n) || !Number.isInteger(d) || d<=0){
+      st.textContent='Enter whole numbers (n/d).';
+      st.className='status no';
+      return;
+    }
+
+    if(n<=0 || n>=d || d<2 || d>12){
+      st.textContent='Answer must be a proper fraction: numerator smaller than denominator, denominator 2–12.';
+      st.className='status no';
+      return;
+    }
+
+    const [sn,sd]=simplifyPair(n,d);
+    const isEquivalentAnswer = (sn===q.ansN && sd===q.ansD);
+    const isSimplestAnswer = (n===q.ansN && d===q.ansD);
+
+    if(mode === 'challenge'){
+      if(isSimplestAnswer){
+        finalCorrect();
+      } else if(isEquivalentAnswer){
+        st.textContent='Correct value, but Challenge Mode needs simplest form.';
+        st.className='status no';
+      } else {
+        st.textContent='Try again';
+        st.className='status no';
+      }
+      return;
+    }
+
+    if(awaitingSimplify){
+      if(isSimplestAnswer){
+        finalCorrect();
+      } else if(isEquivalentAnswer){
+        st.textContent='Almost there. Simplify it for the point.';
+        st.className='status no';
+      } else {
+        st.textContent='Try simplifying the correct answer.';
+        st.className='status no';
+      }
+      return;
+    }
+
+    if(isEquivalentAnswer){
+      if(isSimplestAnswer){
+        finalCorrect();
+      } else {
+        awaitingSimplify = true;
+        stepMode = 4;
+        renderSteps(q);
+        st.textContent='Correct subtraction. Now simplify for the point.';
+        st.className='status ok';
+        updateScoreNote();
+        qs('#inN').value='';
+        qs('#inD').value='';
+        qs('#inN').focus();
+      }
+    }else{
+      st.textContent='Try again';
+      st.className='status no';
+    }
+  }
+
+  function nextQuestion(){
+    idx++;
+    questionCompleted = false;
+    awaitingSimplify = false;
+    qs('#check').disabled = false;
+    qs('#next').disabled = false;
+    qs('#skip').disabled = false;
+    if(idx < questions.length){
+      showQuestion();
+    } else {
+      const sum = qs('#summary');
+      sum.style.display='block';
+      sum.innerHTML = `<b>Quiz complete!</b> You completed <b>${score}/${questions.length}</b> questions.`;
+      qs('#check').disabled=true;
+      qs('#back').disabled=true;
+      qs('#next').disabled=true;
+      qs('#skip').disabled=true;
+      qs('#progress').textContent = `Finished`;
+    }
+  }
+
+  function nextStep(){
+    if(mode === 'challenge') return;
+    stepMode = (stepMode + 1) % 5;
+    if(stepMode !== 4) awaitingSimplify = false;
+    renderSteps(questions[idx]);
+  }
+
+  function backStep(){
+    if(stepMode > 0){
+      stepMode -= 1;
+      awaitingSimplify = false;
+      renderSteps(questions[idx]);
+    }
+  }
+
+  qs('#check').addEventListener('click', checkAnswer);
+  qs('#inN').addEventListener('keydown', e=>{ if(e.key==='Enter') checkAnswer(); });
+  qs('#inD').addEventListener('keydown', e=>{ if(e.key==='Enter') checkAnswer(); });
+  qs('#next').addEventListener('click', nextStep);
+  qs('#back').addEventListener('click', backStep);
+  qs('#skip').addEventListener('click', ()=> nextQuestion());
+  document.querySelectorAll('.modeBtn').forEach(btn=>btn.addEventListener('click', ()=>setMode(btn.dataset.mode)));
+
+  questions = buildSet(10);
+  updateModeButtons();
+  refreshScore();
+  showQuestion();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  let raf = 0;
+
+  function fitActivityToScreen(){
+    raf = 0;
+    const frame = document.getElementById('appFrame');
+    if(!frame) return;
+
+    frame.style.transform = 'none';
+
+    const viewportW = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
+    const viewportH = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
+    const rect = frame.getBoundingClientRect();
+    const contentW = Math.max(frame.scrollWidth, rect.width, 1);
+    const contentH = Math.max(frame.scrollHeight, rect.height, 1);
+    const safety = 6;
+    const scale = Math.min(1, (viewportW - safety) / contentW, (viewportH - safety) / contentH);
+
+    frame.style.transform = `scale(${Math.max(0.1, scale)})`;
+  }
+
+  function scheduleFit(){
+    if(raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(fitActivityToScreen);
+  }
+
+  window.fitActivityToScreen = scheduleFit;
+  window.addEventListener('resize', scheduleFit, {passive:true});
+  window.addEventListener('orientationchange', ()=>setTimeout(scheduleFit, 120), {passive:true});
+  window.addEventListener('load', scheduleFit, {passive:true});
+  document.addEventListener('visibilitychange', scheduleFit);
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const frame = document.getElementById('appFrame');
+    if(frame && 'MutationObserver' in window){
+      new MutationObserver(scheduleFit).observe(frame, {
+        childList:true,
+        subtree:true,
+        characterData:true
+      });
+    }
+    scheduleFit();
+    setTimeout(scheduleFit, 80);
+    setTimeout(scheduleFit, 350);
+    setTimeout(scheduleFit, 900);
+  });
+})();
+</script>
+
+</body>
+</html>
